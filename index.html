@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xion | Dashboard </title>
-    <link rel="stylesheet" href="css/dashboard.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xion | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-    <div class="app">
+  <div class="app">
 
-        <aside class="sidebar">
-            <div class = "brand">Xion</div>
-            <nav class="nav">
-                <a href="index.html" class="active">Dashboard</a>
-                <a href="#">Goals</a>
-                <a href="#">Milestones</a>
-                <a href="#">Recurring tasks</a>
-                <a href="#">Trends</a>
-                <a href="#" id="logoutLink">Log out</a>
-            </nav>
-        </aside>
+    <aside class="sidebar">
+      <div class="brand">Xion</div>
+      <nav class="nav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="#">Goals</a>
+        <a href="#">Milestones</a>
+        <a href="#">Recurring tasks</a>
+        <a href="#">Trends</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </nav>
+    </aside>
 
-        <main class="content">
-            <header class="topbar">
-                <div>
-                    <p id="todayDate"></p>
-                        <h1>Your goals</h1>
-                </div>
-                <button id="newGoalBtn">New Goal</button>
-            </header>
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p id="todayDate"></p>
+          <h1>Your goals</h1>
+        </div>
+        <button id="newGoalBtn">New goal</button>
+      </header>
 
-            <section id="stats" class="stats"></section>
-            <section id="goalList" class="goal-list"></section>
-        </main>
-    </div>
-    <script src="js/dashboard.js"></script>
+      <section class="stats">
+        <div class="stat-card"><span class="muted">Active goals</span><strong id="statGoals">0</strong></div>
+        <div class="stat-card"><span class="muted">Milestones done</span><strong id="statMilestones">0</strong></div>
+        <div class="stat-card"><span class="muted">Average progress</span><strong id="statProgress">0%</strong></div>
+      </section>
+
+      <section id="goalList" class="goal-list"></section>
+    </main>
+
+  </div>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>

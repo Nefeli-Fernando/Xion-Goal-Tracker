@@ -1,4 +1,5 @@
 /*AUTHENTICATION PAGE JSS*/
+const API_BASE = 'https://api.freeprojectapi.com/api';
 const authShell = document.getElementById('authShell');
 const signinView = document.getElementById('signinView');
 const signupView = document.getElementById('signupView');
@@ -164,7 +165,7 @@ document.getElementById('signupConfirm').addEventListener('input', (e) => {
 });
 
 // Sign In Submission
-document.getElementById('signinForm').addEventListener('submit', (e) => {
+document.getElementById('signinForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const emailVal = document.getElementById('signinEmail').value;
     const passVal = document.getElementById('signinPass').value;
@@ -173,20 +174,33 @@ document.getElementById('signinForm').addEventListener('submit', (e) => {
     const okPass = setError('signinPass', 'signinPassWrap', 'signinPassErr', validateSigninPass(passVal));
     if (!okEmail || !okPass) return;
 
-    const btn = document.getElementById('signinBtn');
+    const btn = e.target.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.classList.add('loading');
 
-    setTimeout(() => {
-        btn.disabled = false;
-        btn.classList.remove('loading');
-        notify(`Signed in as ${emailVal.trim()}`);
-        e.target.reset();
-    }, 650);
+    try {
+        const res = await apiRequest('/GoalTracker/login', 'POST', {
+            email: emailVal.trim(),
+            password: passVal
+        });
+
+        if (res.result) {
+            sessionStorage.setItem('user', JSON.stringify(res.data));
+            window.location.href = 'index.html';
+        } else {
+            notify(res.message || 'Login failed');
+        }
+    } catch (err) {
+        console.error(err);
+        notify('Could not reach the server');
+    }
+
+    btn.disabled = false;
+    btn.classList.remove('loading');
 });
 
 // Create Account Submission
-document.getElementById('signupForm').addEventListener('submit', (e) => {
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const nameVal = document.getElementById('signupName').value;
     const emailVal = document.getElementById('signupEmail').value;
@@ -204,19 +218,27 @@ document.getElementById('signupForm').addEventListener('submit', (e) => {
     btn.disabled = true;
     btn.classList.add('loading');
 
-    setTimeout(() => {
-        btn.disabled = false;
-        btn.classList.remove('loading');
-        notify(`Welcome, ${nameVal.trim()}! Account created.`);
-        e.target.reset();
-        strengthRow.classList.remove('visible');
-        setTimeout(() => switchView('signin'), 600);
-    }, 700);
+    try {
+        const res = await apiRequest('/GoalTracker/register', 'POST', {
+            userName: nameVal.trim(),
+            email: emailVal.trim(),
+            password: passVal
+        });
+
+        if (res.result) {
+            notify(`Welcome, ${nameVal.trim()}! Account created.`);
+            e.target.reset();
+            strengthRow.classList.remove('visible');
+            setTimeout(() => switchView('signin'), 600);
+        } else {
+            notify(res.message || 'Registration failed');
+        }
+    } catch (err) {
+        notify('Could not reach the server');
+    }
+
+    btn.disabled = false;
+    btn.classList.remove('loading');
 });
 
-document.getElementById('btnForgot').addEventListener('click', () => {
-    const emailVal = document.getElementById('signinEmail').value.trim();
-    notify(emailVal && EMAIL_REGEX.test(emailVal)
-        ? `Reset link sent to ${emailVal}`
-        : 'Enter your email above, then click Forgot password?');
-});
+////////////////////////////////////////////////////////////////////
