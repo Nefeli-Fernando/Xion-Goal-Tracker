@@ -1,5 +1,5 @@
 /*AUTHENTICATION PAGE JSS*/
-const API_BASE = 'https://api.freeprojectapi.com/api';
+//const API_BASE = 'https://api.freeprojectapi.com/api';
 const authShell = document.getElementById('authShell');
 const signinView = document.getElementById('signinView');
 const signupView = document.getElementById('signupView');
@@ -180,15 +180,17 @@ document.getElementById('signinForm').addEventListener('submit', async (e) => {
 
     try {
         const res = await apiRequest('/GoalTracker/login', 'POST', {
-            email: emailVal.trim(),
+            emailId: emailVal.trim(),
             password: passVal
         });
 
-        if (res.result) {
-            sessionStorage.setItem('user', JSON.stringify(res.data));
+        console.log(res);
+
+        if (res.userId) {
+            sessionStorage.setItem('user', JSON.stringify(res));
             window.location.href = 'index.html';
         } else {
-            notify(res.message || 'Login failed');
+            notify('Invalid email or password');
         }
     } catch (err) {
         console.error(err);
@@ -205,6 +207,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
     const nameVal = document.getElementById('signupName').value;
     const emailVal = document.getElementById('signupEmail').value;
     const passVal = signupPass.value;
+    const mobileVal = document.getElementById('signupMobile').value;
     const confirmVal = document.getElementById('signupConfirm').value;
 
     const okName = setError('signupName', 'signupNameWrap', 'signupNameErr', validateName(nameVal));
@@ -214,24 +217,27 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
 
     if (!okName || !okEmail || !okPass || !okConfirm) return;
 
-    const btn = document.getElementById('signupBtn');
+    const btn = e.target.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.classList.add('loading');
 
     try {
+                console.log('sending:', { fullName: nameVal, emailId: emailVal, mobileNo: mobileVal });
         const res = await apiRequest('/GoalTracker/register', 'POST', {
-            userName: nameVal.trim(),
-            email: emailVal.trim(),
+            fullName: nameVal.trim(),
+            emailId: emailVal.trim(),
+            mobileNo: mobileVal,
             password: passVal
         });
+        console.log(res);
 
-        if (res.result) {
+        if (res.userId) {
             notify(`Welcome, ${nameVal.trim()}! Account created.`);
             e.target.reset();
             strengthRow.classList.remove('visible');
             setTimeout(() => switchView('signin'), 600);
         } else {
-            notify(res.message || 'Registration failed');
+            notify('Registration failed');
         }
     } catch (err) {
         notify('Could not reach the server');
