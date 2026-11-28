@@ -1,0 +1,27 @@
+    <main class="content">
+      <header class="topbar">
+        <div><p>Break each goal into steps</p><h1>Milestones</h1></div>
+      </header>
+
+      <div class="split">
+        <section class="panel picker" id="goalPicker">
+          <h2>Goals</h2>
+          <button class="on">Run a half marathon</button>
+          <button>Launch my portfolio site</button>
+        </section>
+
+        <section class="panel">
+          <h2 id="milestoneTitle">Run a half marathon</h2>
+          <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+          <div id="milestoneList">
+            <div class="milestone"><input type="checkbox" checked><div>Run 5 km without stopping<br><span class="muted">Due 2 Oct</span></div></div>
+            <div class="milestone"><input type="checkbox" checked><div>Complete a 10 km run<br><span class="muted">Due 8 Nov</span></div></div>
+            <div class="milestone"><input type="checkbox"><div>Run a 15 km long run<br><span class="muted">Due 6 Dec</span></div></div>
+          </div>
+          <div class="form-actions">
+            <input id="milestoneName" placeholder="Add a milestone" style="flex:1;min-height:40px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font:14px Outfit,sans-serif">
+            <button class="btn" id="addMilestoneBtn">Add</button>
+          </div>
+        </section>
+      </div>
+    </main>

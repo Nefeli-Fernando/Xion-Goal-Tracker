@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xion | Goals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Xion</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="goals.html" class="active">Goals</a>
+        <a href="milestones.html">Milestones</a>
+        <a href="recurring.html">Recurring tasks</a>
+        <a href="trends.html">Trends</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div><p>Everything you're working towards</p><h1>Goals</h1></div>
+        <div class="page-tools">
+          <div class="seg"><button class="on">All</button><button>Active</button><button>Completed</button></div>
+          <button class="btn" id="newGoalBtn">New goal</button>
+        </div>
+      </header>
+
+      <section class="panel" id="goalForm">
+        <h2>New goal</h2>
+        <div class="form-grid">
+          <label>Goal name<input id="goalName" placeholder="e.g. Run a half marathon"></label>
+          <label>Due date<input id="goalDue" type="date"></label>
+          <label class="full">Description<textarea id="goalDesc" rows="2"></textarea></label>
+          <label class="full">Milestones (one per line)<textarea id="goalMilestones" rows="3"></textarea></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveGoalBtn">Save goal</button>
+          <button class="btn ghost" id="cancelGoalBtn">Cancel</button>
+        </div>
+      </section>
+
+      <section id="goalList" class="goal-list">
+        <div class="goal-card">
+          <div class="goal-top"><span class="chip">Health</span><span class="muted">Due 14 Mar</span></div>
+          <h2>Run a half marathon</h2>
+          <div class="bar"><div class="bar-fill" style="width:64%"></div></div>
+          <div class="goal-bottom"><span class="muted">3 of 5 milestones</span><strong>64%</strong></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-top"><span class="chip">Career</span><span class="muted">Due 20 Jan</span></div>
+          <h2>Launch my portfolio site</h2>
+          <div class="bar"><div class="bar-fill" style="width:40%"></div></div>
+          <div class="goal-bottom"><span class="muted">2 of 5 milestones</span><strong>40%</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

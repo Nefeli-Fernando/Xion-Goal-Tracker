@@ -1,0 +1,35 @@
+    <main class="content">
+      <header class="topbar">
+        <div><p>How you are tracking over time</p><h1>Trends</h1></div>
+        <div class="seg" id="trendFrequency"><button>Daily</button><button class="on">Weekly</button><button>Monthly</button></div>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card"><span class="muted">Completion rate</span><strong>82%</strong></div>
+        <div class="stat-card"><span class="muted">Tasks completed</span><strong>214</strong></div>
+        <div class="stat-card"><span class="muted">Current streak</span><strong>12 days</strong></div>
+      </section>
+
+      <section class="panel">
+        <h2>Completion trend</h2>
+        <div class="chart" id="trendChart">
+          <div class="col"><span style="height:52%"></span><small>W1</small></div>
+          <div class="col"><span style="height:60%"></span><small>W2</small></div>
+          <div class="col"><span style="height:48%"></span><small>W3</small></div>
+          <div class="col"><span style="height:70%"></span><small>W4</small></div>
+          <div class="col"><span style="height:66%"></span><small>W5</small></div>
+          <div class="col"><span style="height:82%"></span><small>W6</small></div>
+          <div class="col"><span style="height:78%"></span><small>W7</small></div>
+          <div class="col last"><span style="height:90%"></span><small>W8</small></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent activity</h2>
+        <ul class="activity" id="activityList">
+          <li><span>Completed "Morning run"</span><span class="muted">Today</span></li>
+          <li><span>Completed "Read 20 pages"</span><span class="muted">Yesterday</span></li>
+          <li><span>Added milestone "Run a 15 km long run"</span><span class="muted">2 days ago</span></li>
+        </ul>
+      </section>
+    </main>
